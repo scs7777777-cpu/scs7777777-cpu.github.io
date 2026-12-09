@@ -68,6 +68,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .svc p{color:var(--soft);margin-top:8px;font-size:15px}
 .svc .more{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:700;color:var(--g);text-decoration:none}
 .svc .more:hover{text-decoration:underline}
+.svc .brands{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.svc .brands a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--g);font-size:14px;font-weight:700;text-decoration:none}
+.svc .brands a:hover,.svc .brands a:focus-visible{border-color:var(--g);outline:none}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .hours{width:100%;border-collapse:collapse;margin-top:24px;font-size:17px}
 .hours td{padding:14px 4px;border-bottom:1px solid var(--line)}
@@ -159,9 +162,9 @@ footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-bet
 <main class="band"><div class="wrap">
 <div class="chips" role="group" aria-label="브랜드로 보기">
 <button type="button" data-f="전체" aria-pressed="true">전체 15</button>
-<button type="button" data-f="더파르마" aria-pressed="false">더파르마 10</button>
-<button type="button" data-f="파파 파르마" aria-pressed="false">파파 파르마 3</button>
-<button type="button" data-f="네이처스팜" aria-pressed="false">네이처스팜 2</button>
+<button type="button" data-f="더파르마" data-s="thepharma" aria-pressed="false">더파르마 10</button>
+<button type="button" data-f="파파 파르마" data-s="papapharma" aria-pressed="false">파파 파르마 3</button>
+<button type="button" data-f="네이처스팜" data-s="naturespharm" aria-pressed="false">네이처스팜 2</button>
 </div>
 <div class="grid" id="grid">
 <article class="prod" data-brand="더파르마" id="pycnogenol">
@@ -358,7 +361,8 @@ footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-bet
 </div></footer>
 <script>
 {const bs=[...document.querySelectorAll('.chips button')],ps=[...document.querySelectorAll('.prod')];
-bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;ps.forEach(p=>p.hidden=!(f==='전체'||p.dataset.brand===f))}));}
+bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;ps.forEach(p=>p.hidden=!(f==='전체'||p.dataset.brand===f))}));
+const go=()=>{const m=location.hash.match(/^#brand-(\w+)/);if(m){const b=bs.find(x=>x.dataset.s===m[1]);if(b)b.click()}};go();addEventListener('hashchange',go);}
 </script>
 </body>
 </html>
