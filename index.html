@@ -39,7 +39,7 @@ p{margin:0}
 nav{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;padding:10px max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font:800 19px "Gothic A1",sans-serif;text-decoration:none}
-.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#1784c9;font-style:normal;font-weight:900}
+.logo i,.cross{display:inline-grid;place-items:center;flex:none;width:2.6em;height:2.6em;background:#fff;color:#1784c9;font-style:normal;font-weight:900;font-size:11px;line-height:1;padding:.18em 0 0;box-sizing:border-box;position:relative;top:-.15em;clip-path:polygon(27% 0,73% 0,73% 27%,100% 27%,100% 73%,73% 73%,73% 100%,27% 100%,27% 73%,0 73%,0 27%,27% 27%)}.hero h1{display:flex;align-items:center;gap:.22em}.hero h1 .cross{font-size:.44em;padding-right:.09em;top:-.21em}em.red{font-style:normal;color:#ff3b3b}
 .menu{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 .menu a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;min-height:44px;display:flex;align-items:center}
 .menu a:hover,.menu a:focus-visible{background:rgba(255,255,255,.16);outline:none}
@@ -127,7 +127,7 @@ footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-bet
 <body>
 <div class="notice"><div class="wrap"><span><b>평일</b> 09:00–20:00 (점심 13:00–14:00)</span><span><b>토</b> 09:00–13:00</span><span><b>일·공휴일</b> 휴무</span></div></div>
 <nav><div class="wrap">
-<a class="logo" href="#top"><i>약</i>건강약국</a>
+<a class="logo" href="#top"><i>약</i><span>건강<em class="red">약</em>국</span></a>
 <div class="menu"><a href="#service">약국 안내</a><a href="health-food.html">건강기능식품</a><a href="#hours">영업시간</a><a href="#blog">블로그</a><a href="#visit">오시는 길</a></div>
 <a class="callnav" href="tel:023332090">☎ 02-333-2090</a>
 </div></nav>
@@ -135,7 +135,7 @@ footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-bet
 <header class="hero" id="top">
 <div class="wrap top">
 <div>
-<h1>건강약국</h1>
+<h1><i class="cross" aria-hidden="true">약</i><span>건강<em class="red">약</em>국</span></h1>
 <p class="lead">처방의약품부터 일반의약품, 건강기능식품, 동물의약품까지. 망원동에서 편하게 들르는 동네 약국입니다.</p>
 <p class="badge"><span>✓</span>온누리상품권 가맹점</p>
 </div>
